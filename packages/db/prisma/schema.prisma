@@ -1,0 +1,41 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id    String     @id @default(uuid())
+  email String  @unique
+  name  String?
+}
+
+model Document {
+  id               String            @id @default(uuid())
+  title            String
+  type             String            // e.g., "invoice", "lease", "market-report"
+  currentVersionId String?           @unique
+  createdAt        DateTime          @default(now())
+  versions         DocumentVersion[]
+}
+
+model DocumentVersion {
+  id            String   @id @default(uuid())
+  documentId    String
+  document      Document @relation(fields: [documentId], references: [id])
+  versionNumber Int
+  filePath      String   // Path to the saved PDF on disk
+  status        String   @default("queued") // queued | extracting | extracted | failed
+  rawText       String?  // Populated later by the worker
+  createdAt     DateTime @default(now())
+
+  @@unique([documentId, versionNumber])
+}
