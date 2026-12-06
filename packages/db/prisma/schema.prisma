@@ -35,6 +35,7 @@ model DocumentVersion {
   filePath      String   // Path to the saved PDF on disk
   status        String   @default("queued") // queued | extracting | extracted | failed
   rawText       String?  // Populated later by the worker
+  errorMessage  String?
   createdAt     DateTime @default(now())
 
   @@unique([documentId, versionNumber])

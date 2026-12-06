@@ -4,6 +4,7 @@ import path from 'path';
 import fs from 'fs';
 import { randomUUID } from 'crypto';
 import { prisma } from '@repo/db';
+import { enqueueExtraction } from './queue/extractionQueue';
 
 const router = express.Router();
 
@@ -78,7 +79,8 @@ router.post('/', upload.single('file'), async (req: Request, res: Response) => {
       return { document: updatedDoc, version };
     });
 
-    // TODO: Next step -> Push { documentId, versionId } to BullMQ (Redis) here!
+    // Next step -> Push { documentId, versionId } to BullMQ (Redis) here!
+    await enqueueExtraction(result.version.id);
 
     return res.status(201).json({
       id: result.document.id,

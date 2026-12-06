@@ -19,9 +19,11 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
+    "@repo/db": "workspace:*",
+    "bullmq": "^6.7.12",
     "cors": "^2.8.6",
     "express": "^5.3.0",
-    "multer": "^2.5.0",
-    "@repo/db": "workspace:*"
+    "ioredis": "^6.1.1",
+    "multer": "^2.5.0"
   }
 }
